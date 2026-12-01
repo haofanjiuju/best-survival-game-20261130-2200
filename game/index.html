@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — a survival game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div id="hud-top">
+      <div id="vitals">
+        <div class="title">EMBERFALL VALE</div>
+        <div class="bar-row"><span class="bar-icon">HP</span><div class="bar" id="hp-bar"><div class="fill hp" id="hp-fill"></div></div></div>
+        <div class="bar-row"><span class="bar-icon">FOOD</span><div class="bar"><div class="fill hunger" id="hunger-fill"></div></div></div>
+      </div>
+      <div id="day-box">
+        <div id="day-label">Day 1 · Day</div>
+        <div id="score-label">Wolves 0 · Gathered 0</div>
+      </div>
+      <div id="inv-box">
+        <div class="inv"><span class="inv-icon wood"></span><span id="count-wood">0</span></div>
+        <div class="inv"><span class="inv-icon stone"></span><span id="count-stone">0</span></div>
+        <div class="inv"><span class="inv-icon berry"></span><span id="count-berries">0</span></div>
+        <div class="inv"><span class="inv-icon meat"></span><span id="count-meat">0</span></div>
+        <div class="inv"><span class="inv-icon meal"></span><span id="count-cooked">0</span></div>
+      </div>
+    </div>
+    <div id="toasts"></div>
+    <div id="cook-hint">Press F to cook raw meat</div>
+    <div id="hint">WASD move · Shift sprint · Click gather / fight · E berries · F cook · 1–5 select</div>
+    <div id="hotbar">
+      <div class="slot" id="slot-axe"><span class="key">1</span><span class="slot-name">Axe</span></div>
+      <div class="slot" id="slot-torch"><span class="key">2</span><span class="slot-name">Torch</span></div>
+      <div class="slot" id="slot-campfire"><span class="key">3</span><span class="slot-name">Campfire</span></div>
+      <div class="slot" id="slot-wall"><span class="key">4</span><span class="slot-name">Wall</span></div>
+      <div class="slot" id="slot-meal"><span class="key">5</span><span class="slot-name">Meal</span></div>
+    </div>
+  </div>
+  <div id="gameover">
+    <div id="over-title">The wolves got you</div>
+    <div id="over-stats"></div>
+    <button id="restart-btn">Survive again (R)</button>
+  </div>
+</div>
+<script src="rng.js"></script>
+<script src="world.js"></script>
+<script src="player.js"></script>
+<script src="wolves.js"></script>
+<script src="crafting.js"></script>
+<script src="render.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

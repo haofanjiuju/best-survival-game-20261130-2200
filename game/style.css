@@ -1,0 +1,55 @@
+/* Emberfall Vale HUD: parchment and ember on dark translucent panels,
+   in the same art as the world — no outside fonts, no outside images. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #10131c; height: 100%; overflow: hidden; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2e8d5; }
+
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+#game-canvas { display: block; width: 1280px; height: 720px; background: #22301f; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+
+#hud-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 12px 16px; }
+#vitals { background: rgba(12, 14, 22, 0.62); border: 1px solid rgba(242, 232, 213, 0.25); border-radius: 10px; padding: 10px 12px; min-width: 240px; }
+.title { font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #ffd76a; margin-bottom: 8px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.bar-icon { font-size: 11px; font-weight: 700; letter-spacing: 1px; width: 38px; color: #e8dcc2; }
+.bar { flex: 1; height: 12px; background: rgba(0, 0, 0, 0.55); border-radius: 6px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 6px; transition: width 0.15s linear; }
+.fill.hp { background: linear-gradient(90deg, #d43d2e, #ff6b4a); }
+.fill.hunger { background: linear-gradient(90deg, #c98a1b, #ffd76a); }
+.bar.low .fill.hp { animation: pulse 0.7s infinite alternate; }
+@keyframes pulse { from { opacity: 1; } to { opacity: 0.45; } }
+
+#day-box { background: rgba(12, 14, 22, 0.62); border: 1px solid rgba(242, 232, 213, 0.25); border-radius: 10px; padding: 10px 18px; text-align: center; }
+#day-label { font-size: 17px; font-weight: 800; letter-spacing: 1px; }
+#score-label { font-size: 12px; color: #cfc4a8; margin-top: 3px; }
+
+#inv-box { background: rgba(12, 14, 22, 0.62); border: 1px solid rgba(242, 232, 213, 0.25); border-radius: 10px; padding: 10px 12px; display: flex; gap: 14px; }
+.inv { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; }
+.inv-icon { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+.inv-icon.wood { background: #8a6a3b; border: 1px solid #5d4226; }
+.inv-icon.stone { background: #9a958c; border: 1px solid #6e6a62; }
+.inv-icon.berry { background: #ff5d7a; border-radius: 50%; }
+.inv-icon.meat { background: #d97b5f; border-radius: 50% 50% 40% 40%; }
+.inv-icon.meal { background: #ffb13d; border-radius: 50%; }
+
+#toasts { position: absolute; top: 92px; left: 50%; transform: translateX(-50%); background: rgba(12, 14, 22, 0.78); border: 1px solid rgba(255, 215, 106, 0.5); color: #ffe9a8; font-size: 15px; font-weight: 600; padding: 9px 18px; border-radius: 8px; opacity: 0; transition: opacity 0.25s; white-space: nowrap; }
+#toasts.show { opacity: 1; }
+
+#cook-hint { position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%); background: rgba(255, 150, 50, 0.9); color: #241505; font-size: 14px; font-weight: 700; padding: 7px 14px; border-radius: 8px; opacity: 0; transition: opacity 0.25s; }
+#cook-hint.show { opacity: 1; }
+
+#hint { position: absolute; left: 16px; top: 108px; font-size: 12px; color: rgba(242, 232, 213, 0.75); background: rgba(12, 14, 22, 0.5); padding: 6px 10px; border-radius: 6px; }
+
+#hotbar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.slot { width: 92px; padding: 8px 6px 7px; text-align: center; background: rgba(12, 14, 22, 0.66); border: 2px solid rgba(242, 232, 213, 0.3); border-radius: 9px; }
+.slot.selected { border-color: #ffd76a; background: rgba(60, 44, 16, 0.8); box-shadow: 0 0 12px rgba(255, 215, 106, 0.35); }
+.slot .key { display: inline-block; font-size: 11px; font-weight: 800; color: #0c0e16; background: #ffd76a; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+.slot-name { font-size: 13px; font-weight: 700; }
+
+#gameover { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(8, 6, 14, 0.78); }
+#gameover.show { display: flex; }
+#over-title { font-size: 42px; font-weight: 800; letter-spacing: 2px; color: #ff8a6b; }
+#over-stats { font-size: 17px; color: #e8dcc2; margin-top: 14px; }
+#restart-btn { pointer-events: auto; margin-top: 26px; font-size: 17px; font-weight: 700; color: #241505; background: #ffd76a; border: none; border-radius: 10px; padding: 12px 26px; cursor: pointer; }
+#restart-btn:hover { background: #ffe08a; }
